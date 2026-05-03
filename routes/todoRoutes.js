@@ -1,6 +1,8 @@
 const express = require("express");
 const router = express.Router();
 
+const auth = require("../middleware/auth")
+
 const {
   getTodos, 
   addTodo,
@@ -9,10 +11,10 @@ const {
   editTodo
 } = require("../controllers/todoController");
 
-router.get("/todos", getTodos);
-router.post("/todos", addTodo);
-router.delete("/todos/:id", deleteTodo);
-router.put("/todos/:id/toggle", toggleTodo);
-router.put("/todos/:id/edit", editTodo);
+router.get("/", auth, getTodos);
+router.post("/", auth, addTodo);
+router.delete("/:id",auth, deleteTodo);
+router.put("/:id/toggle", auth, toggleTodo);
+router.put("/:id/edit", auth, editTodo);
 
 module.exports = router;

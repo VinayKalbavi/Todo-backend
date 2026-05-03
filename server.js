@@ -1,9 +1,15 @@
+require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 
 const todoRoutes = require("./routes/todoRoutes")
 
 const app = express()
+
+// app.get("/test", (req, res) => {
+//   console.log("TEST ROUTE HIT");
+//   res.send("Backend working");
+// });
 
 app.use(cors({
   origin: "*"
@@ -30,11 +36,11 @@ mongoose.connect(process.env.MONGO_URI)
 })
 .catch(err => console.log(err));
 
-app.use("/", todoRoutes);
+app.use("/todos", todoRoutes);
 
 const authRoutes = require("./routes/authRoutes");
 
-app.use("/" , authRoutes)
+app.use("/auth" , authRoutes)
 
 
 // const todoSchema = new mongoose.Schema({
